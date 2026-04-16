@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="box">
+        <h2>Login</h2>
+        <form onsubmit="login(event)">
+            <input type="email" placeholder="Email" required>
+            <input type="password" placeholder="Password" required>
+            <button>Login</button>
+        </form>
+    </div>
+
+    <script>
+        async function login(e) {
+            e.preventDefault();
+            
+            const email = document.querySelector('input[type="email"]').value;
+            const password = document.querySelector('input[type="password"]').value;
+            
+            console.log("Gönderilen malumat:", { email, password });
+
+            try {
+                const res = await fetch("http://localhost:5000/api/auth/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email: email, password: password })
+                });
+
+                const data = await res.json();
+                if (res.ok) {
+                    alert("Uğurlu giriş!");
+                } else {
+                    alert("Xata: " + data.error);
+                }
+            } catch (err) {
+                alert("Server bağlantı xətası!");
+            }
+        }
+    </script>
+</body>
+</html>
